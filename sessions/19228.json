@@ -1,0 +1,17 @@
+{
+  "pid": 19228,
+  "lastHeartbeat": 1795996453424,
+  "sessionId": "prewarm-wb-pool-1795996452291-e811de",
+  "cwd": "C:\\WINDOWS\\system32",
+  "startedAt": 1795996453412,
+  "kind": "prewarm",
+  "meta": {
+    "prewarmId": "wb-pool-1795996452291-e811de",
+    "socketPath": "\\\\.\\pipe\\codebuddy-prewarm-wb-pool-1795996452291-e811de",
+    "status": "idle"
+  },
+  "processIdentity": {
+    "procStart": "2026-11-29T23:54:12.394Z",
+    "procStartFt": "134404700523940000"
+  }
+}

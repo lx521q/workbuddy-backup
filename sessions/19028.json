@@ -1,0 +1,20 @@
+{
+  "pid": 19028,
+  "lastHeartbeat": 1795996446737,
+  "sessionId": "9f0086ff-a6af-4518-9833-28d242711180",
+  "cwd": "C:\\Users\\62628\\WorkBuddy\\2026-08-06-08-22-48",
+  "startedAt": 1795996446736,
+  "kind": "interactive",
+  "processIdentity": {
+    "procStart": "2026-11-29T23:54:02.149Z",
+    "procStartFt": "134404700421490000"
+  },
+  "url": "http://127.0.0.1:50872",
+  "endpoint": "http://127.0.0.1:50872",
+  "mode": "local",
+  "version": "2.176.0",
+  "os": "win32",
+  "arch": "x64",
+  "hostname": "Lx-3600",
+  "updatedAt": 1795996447261
+}
