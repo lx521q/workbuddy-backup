@@ -1,0 +1,978 @@
+{
+  "version": 1,
+  "lastUpdated": 1796175350618,
+  "artifacts": [
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ha-mcp-安装说明.md",
+      "name": "ha-mcp-安装说明.md",
+      "title": "ha-mcp-安装说明.md",
+      "mimeType": "text/markdown; charset=utf-8",
+      "createdAt": 1796171533952,
+      "updatedAt": 1796175350609,
+      "size": 4391,
+      "contentType": "text",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "sourceTool": "PresentFiles",
+        "requestId": "01a23427d1757cf9a98b97a67879cfe2",
+        "codebuddy.ai/requestId": "01a23427d1757cf9a98b97a67879cfe2",
+        "createdByRequestId": "01a23427d1757cf9a98b97a67879cfe2",
+        "touchedByRequestIds": [
+          "01a23427d1757cf9a98b97a67879cfe2"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/brand/icon.png",
+      "name": "icon.png",
+      "title": "icon.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/brand/icon@2x.png",
+      "name": "icon@2x.png",
+      "title": "icon@2x.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/brand/logo.png",
+      "name": "logo.png",
+      "title": "logo.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/brand/logo@2x.png",
+      "name": "logo@2x.png",
+      "title": "logo@2x.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/1px_transparent.png",
+      "name": "1px_transparent.png",
+      "title": "1px_transparent.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/2-bay-picture-square.png",
+      "name": "2-bay-picture-square.png",
+      "title": "2-bay-picture-square.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/4-bay-picture-square.png",
+      "name": "4-bay-picture-square.png",
+      "title": "4-bay-picture-square.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/4-bay-schematic.png",
+      "name": "4-bay-schematic.png",
+      "title": "4-bay-schematic.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/6-bay-schematic.png",
+      "name": "6-bay-schematic.png",
+      "title": "6-bay-schematic.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/default_picture.png",
+      "name": "default_picture.png",
+      "title": "default_picture.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/dh2300.png",
+      "name": "dh2300.png",
+      "title": "dh2300.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/dh4300.png",
+      "name": "dh4300.png",
+      "title": "dh4300.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/dxp2800.png",
+      "name": "dxp2800.png",
+      "title": "dxp2800.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/dxp4800.png",
+      "name": "dxp4800.png",
+      "title": "dxp4800.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/dxp480t.png",
+      "name": "dxp480t.png",
+      "title": "dxp480t.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/dxp6800.png",
+      "name": "dxp6800.png",
+      "title": "dxp6800.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/dxp8800.png",
+      "name": "dxp8800.png",
+      "title": "dxp8800.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/idx6011.png",
+      "name": "idx6011.png",
+      "title": "idx6011.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/idx6011pro.png",
+      "name": "idx6011pro.png",
+      "title": "idx6011pro.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/none.png",
+      "name": "none.png",
+      "title": "none.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components_tmp/frontend/page_background.png",
+      "name": "page_background.png",
+      "title": "page_background.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189333,
+      "updatedAt": 1796172189333,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/brand/icon.png",
+      "name": "icon.png",
+      "title": "icon.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 14322,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/brand/icon@2x.png",
+      "name": "icon@2x.png",
+      "title": "icon@2x.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 34126,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/brand/logo.png",
+      "name": "logo.png",
+      "title": "logo.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 15870,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/brand/logo@2x.png",
+      "name": "logo@2x.png",
+      "title": "logo@2x.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 40885,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/1px_transparent.png",
+      "name": "1px_transparent.png",
+      "title": "1px_transparent.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 17705,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/2-bay-picture-square.png",
+      "name": "2-bay-picture-square.png",
+      "title": "2-bay-picture-square.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 4107825,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/4-bay-picture-square.png",
+      "name": "4-bay-picture-square.png",
+      "title": "4-bay-picture-square.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1471984,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/4-bay-schematic.png",
+      "name": "4-bay-schematic.png",
+      "title": "4-bay-schematic.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 39729,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/6-bay-schematic.png",
+      "name": "6-bay-schematic.png",
+      "title": "6-bay-schematic.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 52693,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/default_picture.png",
+      "name": "default_picture.png",
+      "title": "default_picture.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1211200,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/dh2300.png",
+      "name": "dh2300.png",
+      "title": "dh2300.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1328728,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/dh4300.png",
+      "name": "dh4300.png",
+      "title": "dh4300.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1223561,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/dxp2800.png",
+      "name": "dxp2800.png",
+      "title": "dxp2800.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 951758,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/dxp4800.png",
+      "name": "dxp4800.png",
+      "title": "dxp4800.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1078284,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/dxp480t.png",
+      "name": "dxp480t.png",
+      "title": "dxp480t.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1312762,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/dxp6800.png",
+      "name": "dxp6800.png",
+      "title": "dxp6800.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1272634,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/dxp8800.png",
+      "name": "dxp8800.png",
+      "title": "dxp8800.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1251336,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/idx6011.png",
+      "name": "idx6011.png",
+      "title": "idx6011.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1186355,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/idx6011pro.png",
+      "name": "idx6011pro.png",
+      "title": "idx6011pro.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1156747,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/none.png",
+      "name": "none.png",
+      "title": "none.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 1328389,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/custom_components/ugreen/frontend/page_background.png",
+      "name": "page_background.png",
+      "title": "page_background.png",
+      "mimeType": "image/png",
+      "createdAt": 1796172189334,
+      "updatedAt": 1796172189334,
+      "size": 2279622,
+      "contentType": "image",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/ugreen-zh-Hans.patch",
+      "name": "ugreen-zh-Hans.patch",
+      "title": "ugreen-zh-Hans.patch",
+      "mimeType": "text/x-patch; charset=utf-8",
+      "createdAt": 1796174480511,
+      "updatedAt": 1796175350609,
+      "size": 41933,
+      "contentType": "text",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "sourceTool": "PresentFiles",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24",
+          "01a2343ced1e757696a0b22b73606630",
+          "01a23454cc6e7352aef099af351d892b"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ugreen-zh/实体中文名对照.txt",
+      "name": "实体中文名对照.txt",
+      "title": "实体中文名对照.txt",
+      "mimeType": "text/plain; charset=utf-8",
+      "createdAt": 1796174480511,
+      "updatedAt": 1796175350609,
+      "size": 2741,
+      "contentType": "text",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "sourceTool": "PresentFiles",
+        "requestId": "01a234315c82769b9cbe87dc58192b24",
+        "codebuddy.ai/requestId": "01a234315c82769b9cbe87dc58192b24",
+        "createdByRequestId": "01a234315c82769b9cbe87dc58192b24",
+        "touchedByRequestIds": [
+          "01a234315c82769b9cbe87dc58192b24",
+          "01a2343ced1e757696a0b22b73606630",
+          "01a23454cc6e7352aef099af351d892b"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ha-rename-zh/ugreen-实体汉化.html",
+      "name": "ugreen-实体汉化.html",
+      "title": "ugreen-实体汉化.html",
+      "mimeType": "text/html; charset=utf-8",
+      "createdAt": 1796175320319,
+      "updatedAt": 1796175350609,
+      "size": 28886,
+      "contentType": "text",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "sourceTool": "PresentFiles",
+        "requestId": "01a2345e3e437795abd17ab4fc428409",
+        "codebuddy.ai/requestId": "01a2345e3e437795abd17ab4fc428409",
+        "createdByRequestId": "01a2345e3e437795abd17ab4fc428409",
+        "touchedByRequestIds": [
+          "01a2345e3e437795abd17ab4fc428409",
+          "01a234636fbe79c4be2d48f174fdf7f3"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ha-rename-zh/README.md",
+      "name": "README.md",
+      "title": "README.md",
+      "mimeType": "text/markdown; charset=utf-8",
+      "createdAt": 1796175320319,
+      "updatedAt": 1796175350609,
+      "size": 6033,
+      "contentType": "text",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "sourceTool": "PresentFiles",
+        "requestId": "01a2345e3e437795abd17ab4fc428409",
+        "codebuddy.ai/requestId": "01a2345e3e437795abd17ab4fc428409",
+        "createdByRequestId": "01a2345e3e437795abd17ab4fc428409",
+        "touchedByRequestIds": [
+          "01a2345e3e437795abd17ab4fc428409",
+          "01a234636fbe79c4be2d48f174fdf7f3"
+        ]
+      }
+    },
+    {
+      "type": "media",
+      "uri": "agent:///workspace/ha-rename-zh/rename_zh.py",
+      "name": "rename_zh.py",
+      "title": "rename_zh.py",
+      "mimeType": "text/x-python; charset=utf-8",
+      "createdAt": 1796175320319,
+      "updatedAt": 1796175320319,
+      "size": 25009,
+      "contentType": "text",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "sourceTool": "PresentFiles",
+        "requestId": "01a234636fbe79c4be2d48f174fdf7f3",
+        "codebuddy.ai/requestId": "01a234636fbe79c4be2d48f174fdf7f3",
+        "createdByRequestId": "01a234636fbe79c4be2d48f174fdf7f3",
+        "touchedByRequestIds": [
+          "01a234636fbe79c4be2d48f174fdf7f3"
+        ]
+      }
+    },
+    {
+      "contentType": "text",
+      "mimeType": "text/markdown; charset=utf-8",
+      "name": "README.md",
+      "size": 5866,
+      "title": "README.md",
+      "type": "media",
+      "updatedAt": 1796175350609,
+      "uri": "agent:///workspace/ugreen-zh/README.md",
+      "_meta": {
+        "ownerConversationId": "2127922982075383808",
+        "requestId": "01a23454cc6e7352aef099af351d892b",
+        "codebuddy.ai/requestId": "01a23454cc6e7352aef099af351d892b",
+        "createdByRequestId": "01a23454cc6e7352aef099af351d892b",
+        "touchedByRequestIds": [
+          "01a23454cc6e7352aef099af351d892b"
+        ],
+        "sourceTool": "PresentFiles"
+      },
+      "createdAt": 1796175350609
+    }
+  ]
+}
