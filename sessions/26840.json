@@ -1,0 +1,20 @@
+{
+  "pid": 26840,
+  "lastHeartbeat": 1796516803304,
+  "sessionId": "9a1df94d-fe4d-4f9f-a3bf-5ca261e24ba8",
+  "cwd": "C:\\Users\\62628\\.workbuddy-sync",
+  "startedAt": 1796516803302,
+  "kind": "interactive",
+  "processIdentity": {
+    "procStart": "2026-12-06T00:26:39.197Z",
+    "procStartFt": "134409903991970000"
+  },
+  "url": "http://127.0.0.1:55401",
+  "endpoint": "http://127.0.0.1:55401",
+  "mode": "local",
+  "version": "2.176.0",
+  "os": "win32",
+  "arch": "x64",
+  "hostname": "Lx-3600",
+  "updatedAt": 1796516803796
+}
