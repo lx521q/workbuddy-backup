@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "lastUpdated": 1796601440489,
+  "artifacts": [
+    {
+      "name": "SOUL.md",
+      "title": "SOUL.md",
+      "mimeType": "text/markdown",
+      "contentType": "document",
+      "size": 1462,
+      "createdAt": 1786069170098,
+      "updatedAt": 1796601440231,
+      "type": "media",
+      "uri": "file:///C:/Users/62628/.workbuddy-sync/SOUL.md",
+      "_meta": {
+        "sourceTool": "WorkspaceWatcher",
+        "ownerConversationId": "25eb61f7-30c5-412b-b4de-36680f76b167",
+        "requestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "codebuddy.ai/requestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "createdByRequestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "touchedByRequestIds": [
+          "01a24dc9d8197e3a9b989d154682b2fd"
+        ]
+      }
+    },
+    {
+      "name": "IDENTITY.md",
+      "title": "IDENTITY.md",
+      "mimeType": "text/markdown",
+      "contentType": "document",
+      "size": 385,
+      "createdAt": 1786069170374,
+      "updatedAt": 1796601440276,
+      "type": "media",
+      "uri": "file:///C:/Users/62628/.workbuddy-sync/IDENTITY.md",
+      "_meta": {
+        "sourceTool": "WorkspaceWatcher",
+        "ownerConversationId": "25eb61f7-30c5-412b-b4de-36680f76b167",
+        "requestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "codebuddy.ai/requestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "createdByRequestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "touchedByRequestIds": [
+          "01a24dc9d8197e3a9b989d154682b2fd"
+        ]
+      }
+    },
+    {
+      "name": "USER.md",
+      "title": "USER.md",
+      "mimeType": "text/markdown",
+      "contentType": "document",
+      "size": 557,
+      "createdAt": 1786069170659,
+      "updatedAt": 1796601440316,
+      "type": "media",
+      "uri": "file:///C:/Users/62628/.workbuddy-sync/USER.md",
+      "_meta": {
+        "sourceTool": "WorkspaceWatcher",
+        "ownerConversationId": "25eb61f7-30c5-412b-b4de-36680f76b167",
+        "requestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "codebuddy.ai/requestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "createdByRequestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "touchedByRequestIds": [
+          "01a24dc9d8197e3a9b989d154682b2fd"
+        ]
+      }
+    },
+    {
+      "name": "BOOTSTRAP.md",
+      "title": "BOOTSTRAP.md",
+      "mimeType": "text/markdown",
+      "contentType": "document",
+      "size": 1892,
+      "createdAt": 1786069170937,
+      "updatedAt": 1796601440357,
+      "type": "media",
+      "uri": "file:///C:/Users/62628/.workbuddy-sync/BOOTSTRAP.md",
+      "_meta": {
+        "sourceTool": "WorkspaceWatcher",
+        "ownerConversationId": "25eb61f7-30c5-412b-b4de-36680f76b167",
+        "requestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "codebuddy.ai/requestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "createdByRequestId": "01a24dc9d8197e3a9b989d154682b2fd",
+        "touchedByRequestIds": [
+          "01a24dc9d8197e3a9b989d154682b2fd"
+        ]
+      }
+    }
+  ]
+}

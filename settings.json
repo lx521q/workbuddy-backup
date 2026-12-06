@@ -18,9 +18,45 @@
     ],
     "orderedRules": {
       "file": {
-        "presetVersion": 5,
+        "presetVersion": 8,
         "customized": false,
         "rules": [
+          {
+            "id": "file-preset-137",
+            "source": "preset",
+            "path": "~/.ssh/*.pub",
+            "isDirectory": false,
+            "read": "allow",
+            "write": "ask",
+            "delete": "ask"
+          },
+          {
+            "id": "file-preset-138",
+            "source": "preset",
+            "path": "~/.ssh/known_hosts",
+            "isDirectory": false,
+            "read": "allow",
+            "write": "ask",
+            "delete": "ask"
+          },
+          {
+            "id": "file-preset-139",
+            "source": "preset",
+            "path": "~/.ssh/known_hosts2",
+            "isDirectory": false,
+            "read": "allow",
+            "write": "ask",
+            "delete": "ask"
+          },
+          {
+            "id": "file-preset-140",
+            "source": "preset",
+            "path": "~/.ssh/config",
+            "isDirectory": false,
+            "read": "allow",
+            "write": "ask",
+            "delete": "ask"
+          },
           {
             "id": "file-preset-1",
             "source": "preset",
@@ -238,6 +274,24 @@
             "delete": "ask"
           },
           {
+            "id": "file-preset-141",
+            "source": "preset",
+            "path": "~/AppData/Roaming/Microsoft/Crypto/",
+            "isDirectory": true,
+            "read": "allow",
+            "write": "ask",
+            "delete": "ask"
+          },
+          {
+            "id": "file-preset-142",
+            "source": "preset",
+            "path": "C:/Windows/System32/catroot2/dberr.txt",
+            "isDirectory": false,
+            "read": "allow",
+            "write": "allow",
+            "delete": "ask"
+          },
+          {
             "id": "file-preset-25",
             "source": "preset",
             "path": "~/.workbuddy/blobs/",
@@ -358,6 +412,15 @@
             "id": "file-preset-38",
             "source": "preset",
             "path": "~/.workbuddy/assistant-display/",
+            "isDirectory": true,
+            "read": "allow",
+            "write": "ask",
+            "delete": "ask"
+          },
+          {
+            "id": "file-preset-143",
+            "source": "preset",
+            "path": "~/.workbuddy/user-display/",
             "isDirectory": true,
             "read": "allow",
             "write": "ask",
@@ -976,6 +1039,51 @@
             "delete": "allow"
           },
           {
+            "id": "file-preset-144",
+            "source": "preset",
+            "path": "~/AppData/Local/matplotlib/",
+            "isDirectory": true,
+            "read": "allow",
+            "write": "allow",
+            "delete": "allow"
+          },
+          {
+            "id": "file-preset-145",
+            "source": "preset",
+            "path": "~/.matplotlib/",
+            "isDirectory": true,
+            "read": "allow",
+            "write": "allow",
+            "delete": "allow"
+          },
+          {
+            "id": "file-preset-146",
+            "source": "preset",
+            "path": "~/AppData/Roaming/AnyShareFamily/log/",
+            "isDirectory": true,
+            "read": "allow",
+            "write": "allow",
+            "delete": "allow"
+          },
+          {
+            "id": "file-preset-147",
+            "source": "preset",
+            "path": "C:/ProgramData/NVIDIA Corporation/Drs/nvdrssel.bin",
+            "isDirectory": false,
+            "read": "allow",
+            "write": "allow",
+            "delete": "allow"
+          },
+          {
+            "id": "file-preset-148",
+            "source": "preset",
+            "path": "C:/ProgramData/NVIDIA Corporation/Drs/nvAppTimestamps",
+            "isDirectory": false,
+            "read": "allow",
+            "write": "allow",
+            "delete": "allow"
+          },
+          {
             "id": "file-preset-107",
             "source": "preset",
             "path": "~/appdata/local/npm-cache/",
@@ -1303,7 +1411,7 @@
     "legacyOwnerUid": "176fb40b-ad53-4b53-93dd-c744cab86c43"
   },
   "autoLaunchDesired": true,
-  "officeFileAssociationsRepairMarker": "v10:win32:5.11.3:D:\\Software\\WorkBuddy\\WorkBuddy.exe:WorkBuddy:machine:1794502650000:aac,csv,doc,docm,docx,dot,dotm,dotx,html,jpeg,jpg,m4a,md,mp3,pdf,png,pot,potm,potx,ppt,pptm,pptx,txt,wav,webp,wps,wpt,xls,xlsm,xlsx,xlt,xltm,xltx,xmind",
+  "officeFileAssociationsRepairMarker": "v10:win32:5.12.3:D:\\Software\\WorkBuddy\\WorkBuddy.exe:D:\\Software\\WorkBuddy\\versions\\5.12.3:WorkBuddy:machine:1796234242000:aac,csv,doc,docm,docx,dot,dotm,dotx,html,jpeg,jpg,m4a,md,mp3,pdf,png,pot,potm,potx,ppt,pptm,pptx,txt,wav,webp,wps,wpt,xls,xlsm,xlsx,xlt,xltm,xltx,xmind",
   "autoLaunchDefaultApplied": true,
   "officeMarkdownDefaultClaimAttempted": true,
   "pluginConfigs": {}
