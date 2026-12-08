@@ -1,0 +1,585 @@
+# -*- coding: utf-8 -*-
+"""家庭保障一览表.xlsx 生成脚本（纯标准库手写 OOXML，本机无 openpyxl）"""
+import json, os, zipfile
+from datetime import date, datetime
+
+MAT = r"C:\Users\62628\.workbuddy-sync\.sheet-materials\20261208_114751"
+OUT = r"D:\Lx电脑文件\置顶\保险\家庭保障一览表.xlsx"
+TITLE = "家庭保障一览表"
+
+data = json.load(open(os.path.join(MAT, "policies.json"), encoding="utf-8"))
+POL = data["policies"]
+
+
+def d(s):
+    y, m, dd = [int(x) for x in s.split("-")]
+    return date(y, m, dd)
+
+
+def serial(dt):
+    return (dt - date(1899, 12, 30)).days
+
+
+# ---------------- 纯数字保额映射（元） ----------------
+SUM_IN = {
+    1: 200000, 2: 2000000, 3: 500000, 4: 200000, 5: 2000000,
+    6: 500000, 7: 300000, 8: 2000000, 9: 180160, 10: 200000, 11: 750000,
+}
+
+# ---------------- 样式表 ----------------
+FONTS = [
+    ("微软雅黑", 11, False, "FF1A1A1A"),   # 0 正文
+    ("微软雅黑", 11, True, "FFFFFFFF"),    # 1 表头白字
+    ("微软雅黑", 15, True, "FF1F3864"),    # 2 大标题
+    ("微软雅黑", 10, False, "FF595959"),   # 3 说明灰字
+    ("微软雅黑", 13, True, "FF2F5597"),    # 4 KPI 数值
+    ("微软雅黑", 11, True, "FF1F3864"),    # 5 合计/强调
+    ("微软雅黑", 11, True, "FFFFFFFF"),    # 6 区块标题白字
+    ("微软雅黑", 9, False, "FF808080"),    # 7 极小注释
+]
+FILLS = [None, "gray125", "FF4472C4", "FFD9E2F3", "FF2F5597", "FFF2F2F2", "FFFFF2CC"]
+BORDERS = [
+    None,                                                                            # 0
+    {"all": ("thin", "FFBFBFBF")},                                                   # 1 细框
+    {"top": ("thin", "FF2F5597"), "bottom": ("thin", "FFBFBFBF"),
+     "left": ("thin", "FFBFBFBF"), "right": ("thin", "FFBFBFBF")},                    # 2 合计行
+]
+NUMFMT = {164: "¥#,##0.00", 165: "yyyy-mm-dd", 166: "0"}
+
+# xf: (fontId, fillId, borderId, numFmtId, h, v, wrap)
+XFS = [
+    (0, 0, 0, 0, "left", "center", False),      # 0 default
+    (2, 0, 0, 0, "left", "center", False),      # 1 大标题
+    (3, 0, 0, 0, "left", "center", False),      # 2 说明
+    (1, 2, 1, 0, "center", "center", True),     # 3 表头
+    (0, 0, 1, 0, "left", "center", False),      # 4 文本
+    (0, 0, 1, 0, "center", "center", False),    # 5 文本居中
+    (0, 0, 1, 166, "right", "center", False),   # 6 数字
+    (0, 0, 1, 164, "right", "center", False),   # 7 货币
+    (0, 0, 1, 165, "center", "center", False),  # 8 日期
+    (5, 3, 2, 0, "left", "center", False),      # 9 合计文本
+    (5, 3, 2, 164, "right", "center", False),   # 10 合计货币
+    (5, 3, 2, 166, "right", "center", False),   # 11 合计数字
+    (3, 5, 0, 0, "left", "center", False),      # 12 KPI 标签
+    (4, 5, 0, 0, "right", "center", False),     # 13 KPI 数值（右）
+    (6, 4, 0, 0, "left", "center", False),      # 14 区块标题
+    (0, 0, 1, 0, "left", "top", True),          # 15 长文本
+    (0, 5, 1, 164, "right", "center", False),   # 16 浅底货币
+    (0, 0, 1, 0, "center", "center", True),     # 17 状态居中换行
+    (5, 3, 2, 0, "right", "center", False),     # 18 合计文本右
+    (7, 0, 0, 0, "left", "center", True),       # 19 脚注
+]
+IDX = {name: i for i, name in enumerate(
+    ["def", "h1", "note", "th", "txt", "ctr", "num", "money", "date",
+     "ftot", "fmoney", "fnum", "kpi_l", "kpi_v", "block", "long", "s_money",
+     "status", "ftot_r", "foot"])}
+
+def esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+class Sheet:
+    def __init__(self, name, cols, freeze=None):
+        self.name = name
+        self.cols = cols          # [(width, ...)]
+        self.freeze = freeze      # (ySplit, topLeftCell)
+        self.rows = {}            # r -> {c: (style_idx, value, kind)}
+        self.merges = []
+        self.autofilter = None
+        self.cf = []              # (sqref, text)
+        self.dv = []              # (sqref, formula1)
+        self.extra_bottom = []
+
+    def put(self, ref, val, style, kind=None):
+        col = "".join(ch for ch in ref if ch.isalpha())
+        row = int("".join(ch for ch in ref if ch.isdigit()))
+        if kind is None:
+            if isinstance(val, bool):
+                kind = "b"
+            elif isinstance(val, (int, float)):
+                kind = "n"
+            elif isinstance(val, date):
+                kind = "n"
+                val = serial(val)
+            elif isinstance(val, str) and val.startswith("="):
+                kind = "f"
+            else:
+                kind = "s"
+        self.rows.setdefault(row, {})[col] = (style, val, kind)
+        return ref
+
+    def fput(self, ref, formula, cached, style, kind="n"):
+        col = "".join(ch for ch in ref if ch.isalpha())
+        row = int("".join(ch for ch in ref if ch.isdigit()))
+        self.rows.setdefault(row, {})[col] = (style, (formula, cached), "fv" if kind == "n" else "fs")
+
+    # ---- XML ----
+    def xml(self, idx):
+        maxr = max(self.rows) if self.rows else 1
+        maxc = 1
+        for r, cells in self.rows.items():
+            for c in cells:
+                n = 0
+                for ch in c:
+                    n = n * 26 + (ord(ch) - 64)
+                maxc = max(maxc, n)
+        endcol = ""
+        m = maxc
+        while m:
+            m, rem = divmod(m - 1, 26)
+            endcol = chr(65 + rem) + endcol
+        dim = "A1:%s%d" % (endcol, maxr)
+
+        cols_xml = "<cols>"
+        for i, w in enumerate(self.cols, 1):
+            cols_xml += '<col min="%d" max="%d" width="%s" customWidth="1"/>' % (i, i, w)
+        cols_xml += "</cols>"
+
+        sd = "<sheetData>"
+        for r in sorted(self.rows):
+            cells = self.rows[r]
+            sd += '<row r="%d">' % r
+            for c in sorted(cells, key=lambda x: (len(x), x)):
+                st, val, kind = cells[c]
+                ref = "%s%d" % (c, r)
+                if kind == "s":
+                    sd += '<c r="%s" s="%d" t="inlineStr"><is><t xml:space="preserve">%s</t></is></c>' % (
+                        ref, st, esc(val))
+                elif kind == "b":
+                    sd += '<c r="%s" s="%d" t="b"><v>%d</v></c>' % (ref, st, 1 if val else 0)
+                elif kind == "n":
+                    v = val
+                    if isinstance(v, float) and v == int(v):
+                        v = int(v)
+                    sd += '<c r="%s" s="%d"><v>%s</v></c>' % (ref, st, v)
+                elif kind in ("fv", "fs"):
+                    f, cached = val
+                    if kind == "fv":
+                        if isinstance(cached, float) and cached == int(cached):
+                            cached = int(cached)
+                        sd += '<c r="%s" s="%d"><f>%s</f><v>%s</v></c>' % (
+                            ref, st, esc(f[1:]), cached)
+                    else:
+                        sd += '<c r="%s" s="%d" t="str"><f>%s</f><v>%s</v></c>' % (
+                            ref, st, esc(f[1:]), esc(cached))
+            sd += "</row>"
+        sd += "</sheetData>"
+
+        views = '<sheetViews><sheetView %sworkbookViewId="0">' % (
+            'tabSelected="1" ' if idx == 0 else "")
+        if self.freeze:
+            ys, tl = self.freeze
+            views += '<pane ySplit="%d" topLeftCell="%s" activePane="bottomLeft" state="frozen"/>' % (ys, tl)
+        views += "</sheetView></sheetViews>"
+
+        tail = ""
+        if self.autofilter:
+            tail += '<autoFilter ref="%s"/>' % self.autofilter
+        if self.merges:
+            tail += '<mergeCells count="%d">' % len(self.merges)
+            tail += "".join('<mergeCell ref="%s"/>' % m for m in self.merges)
+            tail += "</mergeCells>"
+        for sqref, text in self.cf:
+            tail += ('<conditionalFormatting sqref="%s"><cfRule type="containsText" dxfId="0" '
+                     'priority="1" operator="containsText" text="%s"><formula>NOT(ISERROR(SEARCH("%s",%s)))'
+                     '</formula></cfRule></conditionalFormatting>') % (
+                sqref, esc(text), esc(text), sqref.split(":")[0])
+        if self.dv:
+            tail += '<dataValidations count="%d">' % len(self.dv)
+            for sqref, f1 in self.dv:
+                tail += ('<dataValidation type="list" allowBlank="1" showInputMessage="1" '
+                         'showErrorMessage="1" sqref="%s"><formula1>%s</formula1></dataValidation>') % (sqref, esc(f1))
+            tail += "</dataValidations>"
+        tail += ('<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" '
+                 'header="0.3" footer="0.3"/>')
+
+        return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                '<dimension ref="%s"/>%s<sheetFormatPr defaultRowHeight="16.5"/>%s%s%s</worksheet>'
+                % (dim, views, cols_xml, sd, tail))
+
+
+def build_styles():
+    nf = '<numFmts count="%d">%s</numFmts>' % (
+        len(NUMFMT), "".join('<numFmt numFmtId="%d" formatCode="%s"/>' % (k, esc(v))
+                            for k, v in NUMFMT.items()))
+    fonts = '<fonts count="%d">' % len(FONTS)
+    for name, sz, bold, color in FONTS:
+        fonts += '<font><sz val="%s"/><color rgb="%s"/><name val="%s"/>%s<family val="2"/>' % (
+            sz, color, name, "<b/>" if bold else "")
+        fonts += "</font>"
+    fonts += "</fonts>"
+    fills = '<fills count="%d">' % len(FILLS)
+    for f in FILLS:
+        if f is None:
+            fills += '<fill><patternFill patternType="none"/></fill>'
+        elif f == "gray125":
+            fills += '<fill><patternFill patternType="gray125"/></fill>'
+        else:
+            fills += '<fill><patternFill patternType="solid"><fgColor rgb="%s"/><bgColor indexed="64"/></patternFill></fill>' % f
+    fills += "</fills>"
+    borders = '<borders count="%d">' % len(BORDERS)
+    for i, b in enumerate(BORDERS):
+        if b is None:
+            borders += '<border><left/><right/><top/><bottom/><diagonal/></border>'
+        else:
+            s = "<border>"
+            for side in ("left", "right", "top", "bottom"):
+                if side in b:
+                    st, col = b[side]
+                    s += '<%s style="%s"><color rgb="%s"/></%s>' % (side, st, col, side)
+                else:
+                    s += "<%s/>" % side
+            s += "<diagonal/></border>"
+            borders += s
+    borders += "</borders>"
+
+    xfs = '<cellXfs count="%d">' % len(XFS)
+    for (fid, flid, bid, numid, h, v, wrap) in XFS:
+        al = '<alignment horizontal="%s" vertical="%s"%s/>' % (h, v, ' wrapText="1"' if wrap else "")
+        xfs += '<xf numFmtId="%d" fontId="%d" fillId="%d" borderId="%d" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"%s>%s</xf>' % (
+            numid, fid, flid, bid, ' applyNumberFormat="1"' if numid else "", al)
+    xfs += "</cellXfs>"
+
+    dxfs = ('<dxfs count="1"><dxf><font><color rgb="FF9C0006"/></font>'
+            '<fill><patternFill><bgColor rgb="FFFFC7CE"/></patternFill></fill></dxf></dxfs>')
+
+    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            + nf + fonts + fills + borders +
+            '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+            + xfs +
+            '<cellStyles count="1"><cellStyle name="常规" xfId="0" builtinId="0"/></cellStyles>'
+            + dxfs + "</styleSheet>")
+
+
+# ================= 数据整理 =================
+ORDER_M = {"李鑫": 1, "桑旭": 2, "李宸睿": 3}
+pol = sorted(POL, key=lambda x: (ORDER_M.get(x["member"], 9), x["seq"]))
+
+def num(s):
+    return float(str(s).replace(",", "").replace("¥", "").strip())
+
+# ================= Sheet1 保障总览 =================
+s1 = Sheet("保障总览", [18, 14, 16, 16, 16, 16, 30])
+s1.put("A1", "李鑫家庭保障总览", IDX["h1"])
+s1.merges.append("A1:G1")
+s1.put("A2", "数据截至 2026-12-08 ｜ 有效保单 10 张 ｜ 金额单位：人民币元 ｜ 依据 D:\\Lx电脑文件\\置顶\\保险 下 11 份电子保单梳理", IDX["note"])
+s1.merges.append("A2:G2")
+
+s1.put("A4", "关键指标", IDX["block"])
+s1.merges.append("A4:G4")
+
+kpi = [
+    ("家庭成员", "3 人", "李鑫、桑旭、李宸睿；父母保障待补（见“缺口与待确认”）"),
+    ("有效保单", "10 张", "另有 1 张已到期：李鑫大护甲6号（2025），已由 8 号接续"),
+    ("2026 年保费支出", "47,690.90", "含华瑞金生首期 40,000 元；其余为年缴保费 7,690.90 元"),
+    ("2027—2030 年每年保费", "47,690.90", "华瑞金生仍 40,000 元/年，2027—2030 共 4 期"),
+    ("2031 年起每年保费", "7,690.90", "华瑞金生 2030 年缴清后回落"),
+    ("每年缴费集中期", "7/31—8/13", "建议每年 7 月 20 日前在缴费账户备足约 4.8 万元"),
+]
+r = 5
+for label, val, note in kpi:
+    s1.put("A%d" % r, label, IDX["kpi_l"])
+    if label in ("2026 年保费支出", "2027—2030 年每年保费", "2031 年起每年保费"):
+        s1.put("B%d" % r, float(val.replace(",", "")), IDX["money"])
+    else:
+        s1.put("B%d" % r, val, IDX["kpi_v"])
+    s1.put("C%d" % r, note, IDX["long"])
+    s1.merges.append("C%d:G%d" % (r, r))
+    r += 1
+
+s1.put("A12", "按成员保障汇总", IDX["block"])
+s1.merges.append("A12:G12")
+heads = ["成员", "关系", "有效险种数", "重疾保额（元）", "意外身故保额（元）", "年保费（元）", "备注"]
+for i, h in enumerate(heads):
+    s1.put("%s13" % "ABCDEFG"[i], h, IDX["th"])
+
+members = [("李鑫", "本人", "支柱；无寿险，缺口见另表"),
+           ("桑旭", "配偶", "支柱；无寿险，缺口见另表"),
+           ("李宸睿", "子女", "含华瑞金生 40,000 元/年；意外覆盖来自学平险 20 万，未计入左列")]
+start = 14
+for i, (m, rel, note) in enumerate(members):
+    rr = start + i
+    s1.put("A%d" % rr, m, IDX["ctr"])
+    s1.put("B%d" % rr, rel, IDX["ctr"])
+    s1.fput("C%d" % rr, '=COUNTIFS(保障明细!$B$4:$B$14,$A%d,保障明细!$P$4:$P$14,"有效")' % rr,
+            sum(1 for p in pol if p["member"] == m and p["status"] == "有效"), IDX["num"])
+    s1.fput("D%d" % rr,
+            '=SUMIFS(保障明细!$G$4:$G$14,保障明细!$B$4:$B$14,$A%d,保障明细!$F$4:$F$14,"重疾险",保障明细!$P$4:$P$14,"有效")' % rr,
+            sum(SUM_IN[p["seq"]] for p in pol if p["member"] == m and p["type"] == "重疾险" and p["status"] == "有效"),
+            IDX["num"])
+    s1.fput("E%d" % rr,
+            '=SUMIFS(保障明细!$G$4:$G$14,保障明细!$B$4:$B$14,$A%d,保障明细!$F$4:$F$14,"意外险",保障明细!$P$4:$P$14,"有效")' % rr,
+            sum(SUM_IN[p["seq"]] for p in pol if p["member"] == m and p["type"] == "意外险" and p["status"] == "有效"),
+            IDX["num"])
+    s1.fput("F%d" % rr,
+            '=SUMIFS(保障明细!$I$4:$I$14,保障明细!$B$4:$B$14,$A%d,保障明细!$P$4:$P$14,"有效")' % rr,
+            sum(num(p["premium"]) for p in pol if p["member"] == m and p["status"] == "有效"), IDX["money"])
+    s1.put("G%d" % rr, note, IDX["long"])
+
+tot = 17
+s1.put("A%d" % tot, "合计", IDX["ftot"])
+s1.put("B%d" % tot, "—", IDX["ftot"])
+for col, fmt_idx in (("C", "fnum"), ("D", "fnum"), ("E", "fnum"), ("F", "fmoney")):
+    ws_tot = {col: 0}[col]
+    idx_map = {"C": [1 for p in pol if p["status"] == "有效"],
+               "D": [SUM_IN[p["seq"]] for p in pol if p["type"] == "重疾险" and p["status"] == "有效"],
+               "E": [SUM_IN[p["seq"]] for p in pol if p["type"] == "意外险" and p["status"] == "有效"],
+               "F": [num(p["premium"]) for p in pol if p["status"] == "有效"]}
+    s1.fput("%s%d" % (col, tot), "=SUM(%s%d:%s%d)" % (col, start, col, start + 2),
+            sum(idx_map[col]), IDX[fmt_idx])
+s1.put("G%d" % tot, "年保费合计含华瑞金生 40,000 元", IDX["ftot"])
+
+s1.put("A19", "说明：保单责任、有效状态以各保险公司官方查询与正式条款为准；本表为档案层梳理，不构成承保或理赔承诺。", IDX["foot"])
+s1.merges.append("A19:G19")
+
+# ================= Sheet2 保障明细 =================
+cols_w = [6, 9, 8, 17, 34, 14, 13, 32, 12, 11, 11, 12, 12, 12, 21, 11, 44]
+s2 = Sheet("保障明细", cols_w, freeze=(3, "A4"))
+s2.put("A1", "家庭保障明细", IDX["h1"])
+s2.merges.append("A1:Q1")
+s2.put("A2", "金额单位：元 ｜ “星相守2号”为同一张家庭单（保单号 H98260000371383）三名被保人，非三张独立保单 ｜ 保额列取主险保额，医疗险取一般住院年限额", IDX["note"])
+s2.merges.append("A2:Q2")
+heads2 = ["序号", "成员", "关系", "保险公司", "产品名称", "险种", "保额（元）", "保额说明",
+          "年保费（元）", "缴费期间", "保险期间", "起保日期", "到期日", "下次缴费日", "保单号", "状态", "关键备注"]
+for i, h in enumerate(heads2):
+    letter = "ABCDEFGHIJKLMNOPQ"[i]
+    s2.put("%s3" % letter, h, IDX["th"])
+
+r0 = 4
+for i, p in enumerate(pol):
+    rr = r0 + i
+    s2.put("A%d" % rr, i + 1, IDX["ctr"])
+    s2.put("B%d" % rr, p["member"], IDX["ctr"])
+    s2.put("C%d" % rr, p["relation"], IDX["ctr"])
+    s2.put("D%d" % rr, p["insurer"], IDX["txt"])
+    s2.put("E%d" % rr, p["product"], IDX["long"])
+    s2.put("F%d" % rr, p["type"], IDX["ctr"])
+    s2.put("G%d" % rr, SUM_IN[p["seq"]], IDX["num"])
+    s2.put("H%d" % rr, p["sum_insured"], IDX["long"])
+    s2.put("I%d" % rr, num(p["premium"]), IDX["money"])
+    s2.put("J%d" % rr, p["pay_term"], IDX["ctr"])
+    s2.put("K%d" % rr, p["period"], IDX["ctr"])
+    s2.put("L%d" % rr, d(p["start"]), IDX["date"])
+    if p["end"] != "终身":
+        s2.put("M%d" % rr, d(p["end"]), IDX["date"])
+    else:
+        s2.put("M%d" % rr, "终身", IDX["ctr"])
+    if p["next_pay"] != "—":
+        s2.put("N%d" % rr, d(p["next_pay"]), IDX["date"])
+    else:
+        s2.put("N%d" % rr, "—", IDX["ctr"])
+    s2.put("O%d" % rr, p["policy_no"], IDX["ctr"])
+    s2.put("P%d" % rr, p["status"], IDX["status"])
+    s2.put("Q%d" % rr, p["key_notes"], IDX["long"])
+
+last = r0 + len(pol) - 1
+tot2 = last + 1
+s2.put("A%d" % tot2, "合计", IDX["ftot"])
+s2.put("B%d" % tot2, "—", IDX["ftot"])
+for letter in "CDEFGHJKLMNO":
+    s2.put("%s%d" % (letter, tot2), "", IDX["ftot"])
+s2.fput("I%d" % tot2, '=SUMIF($P$%d:$P$%d,"有效",$I$%d:$I$%d)' % (r0, last, r0, last),
+        sum(num(p["premium"]) for p in pol if p["status"] == "有效"), IDX["fmoney"])
+s2.put("P%d" % tot2, "有效 10 张", IDX["ftot"])
+s2.put("Q%d" % tot2, "合计为当年现金支出（含华瑞金生 40,000 元）；不含已到期的 155.00 元", IDX["long"])
+s2.autofilter = "A3:Q%d" % last
+s2.cf.append(("P%d:P%d" % (r0, last), "已到期"))
+s2.dv.append(("P%d:P%d" % (r0, last + 3), '"有效,已到期/已替代,待确认"'))
+
+# ================= Sheet3 续期日历 =================
+s3 = Sheet("续期日历", [13, 8, 10, 11, 40, 14, 38], freeze=(3, "A4"))
+s3.put("A1", "续期与缴费日历", IDX["h1"])
+s3.merges.append("A1:G1")
+s3.put("A2", "按时间排序 ｜ 金额为预计缴费额，实际以保险公司通知为准 ｜ 短期险（星相守、大护甲、学平险）需在到期前完成续保，中断后重新计算等待期", IDX["note"])
+s3.merges.append("A2:G2")
+heads3 = ["日期", "年度", "类型", "成员", "产品", "金额（元）", "处理建议"]
+for i, h in enumerate(heads3):
+    s3.put("%s3" % "ABCDEFG"[i], h, IDX["th"])
+
+cal = [
+    ("2027-04-24", 2027, "续保", "李宸睿", "平安希望之星3号学平险", 260.00, "到期前确认是否续保；学平险不保证续保"),
+    ("2027-07-31", 2027, "缴费", "李宸睿", "华瑞金生终身寿（第2期/共5期）", 40000.00, "7 月 20 日前备足资金，红利用于增加保额"),
+    ("2027-08-01", 2027, "缴费", "李鑫", "达尔文12号重疾（第2期/共30期）", 2684.00, "确认扣款账户余额"),
+    ("2027-08-01", 2027, "缴费", "桑旭", "完美人生8号重疾（第2期/共30期）", 2532.00, "确认扣款账户余额"),
+    ("2027-08-02", 2027, "续保", "全家3人", "星相守2号家庭住院医疗", 794.70, "自动续保；核对共享免赔 1 万元与“有社保”标记"),
+    ("2027-08-09", 2027, "缴费", "李宸睿", "大黄蜂7号少儿重疾（第6期/共30期）", 1101.00, "确认自动扣款成功"),
+    ("2027-08-12", 2027, "续保", "李鑫", "大护甲8号意外（旗舰版）", 159.60, "到期前完成续保，避免断保空窗"),
+    ("2027-08-12", 2027, "续保", "桑旭", "大护甲8号意外（旗舰版）", 159.60, "到期前完成续保，避免断保空窗"),
+    ("2028-07-31", 2028, "缴费", "李宸睿", "华瑞金生终身寿（第3期）", 40000.00, "同上"),
+    ("2029-07-31", 2029, "缴费", "李宸睿", "华瑞金生终身寿（第4期）", 40000.00, "同上"),
+    ("2030-07-31", 2030, "缴费", "李宸睿", "华瑞金生终身寿（第5期·缴清）", 40000.00, "缴清后家庭年缴降至约 7,690.90 元"),
+]
+r0 = 4
+for i, (dt, yr, typ, mem, prod, amt, todo) in enumerate(cal):
+    rr = r0 + i
+    s3.put("A%d" % rr, d(dt), IDX["date"])
+    s3.put("B%d" % rr, yr, IDX["num"])
+    s3.put("C%d" % rr, typ, IDX["ctr"])
+    s3.put("D%d" % rr, mem, IDX["ctr"])
+    s3.put("E%d" % rr, prod, IDX["long"])
+    s3.put("F%d" % rr, amt, IDX["money"])
+    s3.put("G%d" % rr, todo, IDX["long"])
+last3 = r0 + len(cal) - 1
+
+r2027 = last3 + 1
+s3.put("A%d" % r2027, "2027 年合计", IDX["ftot"])
+s3.put("B%d" % r2027, 2027, IDX["fnum"])
+for letter in "CDE":
+    s3.put("%s%d" % (letter, r2027), "", IDX["ftot"])
+s3.fput("F%d" % r2027, '=SUMIF($B$%d:$B$%d,2027,$F$%d:$F$%d)' % (r0, last3, r0, last3),
+        sum(x[5] for x in cal if x[1] == 2027), IDX["fmoney"])
+s3.put("G%d" % r2027, "占家庭当年现金支出约 4.77 万元", IDX["long"])
+
+r2028 = r2027 + 1
+s3.put("A%d" % r2028, "2028—2030 年合计", IDX["ftot"])
+s3.put("B%d" % r2028, "2028—2030", IDX["ftot"])
+for letter in "CDE":
+    s3.put("%s%d" % (letter, r2028), "", IDX["ftot"])
+s3.fput("F%d" % r2028, '=SUM($F$%d:$F$%d)-$F$%d' % (r0, last3, r2027),
+        sum(x[5] for x in cal if x[1] >= 2028), IDX["fmoney"])
+s3.put("G%d" % r2028, "仅华瑞金生 3 期保费；其余险种按年缴续期", IDX["long"])
+s3.autofilter = "A3:G%d" % last3
+
+# ================= Sheet4 缺口与待确认 =================
+s4 = Sheet("缺口与待确认", [8, 16, 26, 42, 42])
+s4.put("A1", "保障缺口与待确认事项", IDX["h1"])
+s4.merges.append("A1:E1")
+s4.put("A2", "按“先保责任、再保额度、最后保储蓄”的顺序处理；缺口判断基于现有 10 张有效保单，未含社保报销部分", IDX["note"])
+s4.merges.append("A2:E2")
+
+s4.put("A4", "保障缺口（按优先级）", IDX["block"])
+s4.merges.append("A4:E4")
+for i, h in enumerate(["优先级", "对象", "缺口", "判断依据", "建议"]):
+    s4.put("%s5" % "ABCDE"[i], h, IDX["th"])
+gaps = [
+    ("P1", "李鑫、桑旭", "无任何寿险 / 定期寿险", "两人均为家庭收入来源，现有组合只有重疾＋医疗＋意外，身故责任未覆盖房贷与子女成长期", "按“家庭责任缺口法”测算：房贷余额＋子女教育金缺口＋5 年家庭开支－可变现资产，再由需求与方案环节定产品"),
+    ("P1", "李鑫", "意外身故保额下调", "大护甲6号（2025）意外身故/伤残 75 万，8 号降为 50 万（1-3 级失能另叠 25 万）", "提高意外身价保额，或用定期寿险一并覆盖身故责任"),
+    ("P2", "李鑫、桑旭", "重疾保额各 20 万偏低", "常用口径为 3—5 倍年收入；30 岁上下支柱 20 万覆盖期偏短", "预算内加保至 30—50 万，或待华瑞金生缴清后腾挪预算"),
+    ("P2", "李宸睿", "意外保障仅靠学平险", "学平险意外医疗仅 1 万，无独立少儿意外险", "补一份少儿意外险（意外医疗 0 免赔、不限社保）"),
+    ("P3", "李宸睿", "大黄蜂7号为“基本责任”", "未附加少儿特疾/罕见病额外给付责任", "评估加保或新单补充少儿特疾责任"),
+]
+r0 = 6
+for i, row in enumerate(gaps):
+    rr = r0 + i
+    for j, v in enumerate(row):
+        s4.put("%s%d" % ("ABCDE"[j], rr), v, IDX["long"] if j >= 2 else IDX["ctr"])
+last = r0 + len(gaps) - 1
+
+b2 = last + 2
+s4.put("A%d" % b2, "待确认事项", IDX["block"])
+s4.merges.append("A%d:E%d" % (b2, b2))
+hh = b2 + 1
+for i, h in enumerate(["序号", "事项", "说明", "涉及保单 / 文件", "下一步"]):
+    s4.put("%s%d" % ("ABCDE"[i], hh), h, IDX["th"])
+conf = [
+    (1, "父母保障空白", "未提供任何父母保单文件；若仅有城乡居民医保/新农合，需按”仅社保“重算缺口", "—", "补充父母保单信息后并入同一视图"),
+    (2, "星相守家庭单免赔共享", "三名被保人共享年免赔 1 万元，理赔时需确认额度占用；标注“有社保”，未走社保结算赔付比例下降", "H98260000371383", "就诊时优先走社保结算"),
+    (3, "医疗险转保衔接", "星相守由太平洋蓝医保长期医疗（029422210066664）转保而来，需确认连续投保与等待期是否衔接", "H98260000371383", "向保险公司确认等待期处理"),
+    (4, "大护甲6号归档", "2026-08-12 到期未续，已由 8 号接续；同类意外险限购 1 份，确认无重复投保", "PEAA20254403QA00C52187", "标记归档，不再计入有效保障"),
+    (5, "华瑞金生定位", "分红型终身寿，定位储蓄/教育金，不计入保障额度；第 5 保单年度末现金价值约 19.5 万", "880011151611318", "确认与教育金目标、缴费能力匹配"),
+    (6, "保单状态核验", "本表为档案层梳理，有效状态与责任以各公司官方查询和正式条款为准", "全部 10 张", "每年 7 月核对一次保单状态"),
+]
+r0 = hh + 1
+for i, row in enumerate(conf):
+    rr = r0 + i
+    s4.put("A%d" % rr, row[0], IDX["ctr"])
+    s4.put("B%d" % rr, row[1], IDX["long"])
+    s4.put("C%d" % rr, row[2], IDX["long"])
+    s4.put("D%d" % rr, row[3], IDX["ctr"])
+    s4.put("E%d" % rr, row[4], IDX["long"])
+last2 = r0 + len(conf) - 1
+
+b3 = last2 + 2
+s4.put("A%d" % b3, "下一步动作", IDX["block"])
+s4.merges.append("A%d:E%d" % (b3, b3))
+hh3 = b3 + 1
+for i, h in enumerate(["序号", "动作", "产出 / 说明", "时间", "负责"]):
+    s4.put("%s%d" % ("ABCDE"[i], hh3), h, IDX["th"])
+acts = [
+    (1, "每年 7 月 20 日前备足 4.8 万元缴费资金", "覆盖 7/31—8/13 集中缴费期，避免宽限期利息与断保", "每年 7 月 20 日", "本人"),
+    (2, "补充父母保单信息并并入本表", "形成完整的四位成员保障视图，重算缺口", "12 月内", "本人"),
+    (3, "测算寿险额度并转需求与方案环节", "需提供房贷余额、剩余年限、子女教育期", "2027 年 1 月前", "本人"),
+]
+r0 = hh3 + 1
+for i, row in enumerate(acts):
+    rr = r0 + i
+    s4.put("A%d" % rr, row[0], IDX["ctr"])
+    s4.put("B%d" % rr, row[1], IDX["long"])
+    s4.put("C%d" % rr, row[2], IDX["long"])
+    s4.put("D%d" % rr, row[3], IDX["ctr"])
+    s4.put("E%d" % rr, row[4], IDX["ctr"])
+
+SHEETS = [s1, s2, s3, s4]
+
+# ================= 打包 =================
+def main():
+    ct = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          '<Default Extension="xml" ContentType="application/xml"/>'
+          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>')
+    for i in range(len(SHEETS)):
+        ct += ('<Override PartName="/xl/worksheets/sheet%d.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' % (i + 1))
+    ct += ('<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+           '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+           '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
+           '</Types>')
+
+    rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
+            '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/>'
+            '</Relationships>')
+
+    wb = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+          '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+          'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>')
+    for i, s in enumerate(SHEETS):
+        wb += '<sheet name="%s" sheetId="%d" r:id="rId%d"/>' % (esc(s.name), i + 1, i + 1)
+    wb += ('</sheets>'
+           '<calcPr calcId="171027" fullCalcOnLoad="1"/></workbook>')
+
+    wbrels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+              '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">')
+    for i in range(len(SHEETS)):
+        wbrels += ('<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet%d.xml"/>' % (i + 1, i + 1))
+    wbrels += ('<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+               '</Relationships>' % (len(SHEETS) + 1))
+
+    now = datetime(2026, 12, 8, 12, 0, 0).strftime("%Y-%m-%dT%H:%M:%SZ")
+    core = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
+            'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" '
+            'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+            '<dc:title>%s</dc:title><dc:creator>WorkBuddy</dc:creator>'
+            '<cp:lastModifiedBy>WorkBuddy</cp:lastModifiedBy>'
+            '<dcterms:created xsi:type="dcterms:W3CDTF">%s</dcterms:created>'
+            '<dcterms:modified xsi:type="dcterms:W3CDTF">%s</dcterms:modified>'
+            '</cp:coreProperties>' % (esc(TITLE), now, now))
+
+    app = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+           '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" '
+           'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
+           '<Application>WorkBuddy</Application></Properties>')
+
+    if os.path.exists(OUT):
+        os.remove(OUT)
+    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", ct)
+        z.writestr("_rels/.rels", rels)
+        z.writestr("docProps/core.xml", core)
+        z.writestr("docProps/app.xml", app)
+        z.writestr("xl/workbook.xml", wb)
+        z.writestr("xl/_rels/workbook.xml.rels", wbrels)
+        z.writestr("xl/styles.xml", build_styles())
+        for i, s in enumerate(SHEETS):
+            z.writestr("xl/worksheets/sheet%d.xml" % (i + 1), s.xml(i))
+    print("saved", OUT, os.path.getsize(OUT) // 1024, "KB")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "lastUpdated": 1796703350308,
+  "artifacts": [
+    {
+      "name": "policies.json",
+      "title": "policies.json",
+      "mimeType": "application/json",
+      "contentType": "code",
+      "language": "json",
+      "size": 6832,
+      "createdAt": 1796701681427,
+      "updatedAt": 1796701681428,
+      "type": "media",
+      "uri": "file:///C:/Users/62628/.workbuddy-sync/.sheet-materials/20261208_114751/policies.json",
+      "_meta": {
+        "sourceTool": "Write",
+        "codebuddy.ai/toolName": "Write",
+        "toolCallId": "call_00_ET_K79fcOALi3RlvQZiO5qR2731",
+        "ownerConversationId": "cf9c800a-3d48-45f4-8c6b-592baba5ee39",
+        "requestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "codebuddy.ai/requestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "createdByRequestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "touchedByRequestIds": [
+          "01a253c3a6d57745b3b19b69dd06d878"
+        ]
+      }
+    },
+    {
+      "name": "index.md",
+      "title": "index.md",
+      "mimeType": "text/markdown",
+      "contentType": "document",
+      "size": 2056,
+      "createdAt": 1796701686118,
+      "updatedAt": 1796701686119,
+      "type": "media",
+      "uri": "file:///C:/Users/62628/.workbuddy-sync/.sheet-materials/20261208_114751/index.md",
+      "_meta": {
+        "sourceTool": "Checkpoint",
+        "ownerConversationId": "cf9c800a-3d48-45f4-8c6b-592baba5ee39",
+        "requestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "codebuddy.ai/requestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "createdByRequestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "touchedByRequestIds": [
+          "01a253c3a6d57745b3b19b69dd06d878"
+        ],
+        "codebuddy.ai/toolName": "Write",
+        "toolCallId": "call_00_KLqaNJuSDoW74TCE0o587808"
+      }
+    },
+    {
+      "name": "gaps.md",
+      "title": "gaps.md",
+      "mimeType": "text/markdown",
+      "contentType": "document",
+      "size": 2590,
+      "createdAt": 1796701692249,
+      "updatedAt": 1796701692254,
+      "type": "media",
+      "uri": "file:///C:/Users/62628/.workbuddy-sync/.sheet-materials/20261208_114751/gaps.md",
+      "_meta": {
+        "sourceTool": "Checkpoint",
+        "ownerConversationId": "cf9c800a-3d48-45f4-8c6b-592baba5ee39",
+        "requestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "codebuddy.ai/requestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "createdByRequestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "touchedByRequestIds": [
+          "01a253c3a6d57745b3b19b69dd06d878"
+        ],
+        "codebuddy.ai/toolName": "Write",
+        "toolCallId": "call_00_ET_gjZDqSYdAonQGx0zWFi30429"
+      }
+    },
+    {
+      "name": "家庭保障一览表.xlsx",
+      "title": "家庭保障一览表.xlsx",
+      "mimeType": "application/octet-stream",
+      "contentType": "spreadsheet",
+      "size": 19194,
+      "createdAt": 1796701809712,
+      "updatedAt": 1796703334409,
+      "type": "media",
+      "uri": "file:///D:/Lx%E7%94%B5%E8%84%91%E6%96%87%E4%BB%B6/%E7%BD%AE%E9%A1%B6/%E4%BF%9D%E9%99%A9/%E5%AE%B6%E5%BA%AD%E4%BF%9D%E9%9A%9C%E4%B8%80%E8%A7%88%E8%A1%A8.xlsx",
+      "_meta": {
+        "sourceTool": "PresentFiles",
+        "codebuddy.ai/toolName": "present_files",
+        "toolCallId": "call_00_ET_whOxMHGbpKbUMyA16rg92055",
+        "ownerConversationId": "cf9c800a-3d48-45f4-8c6b-592baba5ee39",
+        "requestId": "01a253dc09627c1d8b0fb2f46aa62a43",
+        "codebuddy.ai/requestId": "01a253dc09627c1d8b0fb2f46aa62a43",
+        "createdByRequestId": "01a253c3a6d57745b3b19b69dd06d878",
+        "touchedByRequestIds": [
+          "01a253c3a6d57745b3b19b69dd06d878",
+          "01a253dc09627c1d8b0fb2f46aa62a43"
+        ]
+      }
+    }
+  ]
+}

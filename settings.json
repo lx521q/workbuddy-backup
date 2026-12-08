@@ -1378,7 +1378,10 @@
     "workbuddy-docx@workbuddy-builtin": true,
     "wecom-a2a-auth@workbuddy-builtin": true,
     "wecom-unified@workbuddy-wecom-unified": false,
-    "tencent-xmind@workbuddy-builtin": true
+    "tencent-xmind@workbuddy-builtin": true,
+    "huize-insurance-product-recommendation@workbuddy-connector-plugins-official": false,
+    "minglezhibao-oauth@workbuddy-connector-plugins-official": false,
+    "insurance-products@workbuddy-connector-plugins-official": false
   },
   "claw": {
     "channels": {},
