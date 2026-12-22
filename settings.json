@@ -1450,7 +1450,7 @@
     "legacyOwnerUid": "176fb40b-ad53-4b53-93dd-c744cab86c43"
   },
   "autoLaunchDesired": true,
-  "officeFileAssociationsRepairMarker": "v10:win32:5.13.1:D:\\Software\\WorkBuddy\\WorkBuddy.exe:D:\\Software\\WorkBuddy\\versions\\5.13.1:WorkBuddy:machine:1796234242000:aac,csv,doc,docm,docx,dot,dotm,dotx,html,jpeg,jpg,m4a,md,mht,mhtml,mp3,pdf,png,pot,potm,potx,ppt,pptm,pptx,svg,txt,wav,webp,wps,wpt,xls,xlsm,xlsx,xlt,xltm,xltx,xmind",
+  "officeFileAssociationsRepairMarker": "v10:win32:5.13.2:D:\\Software\\WorkBuddy\\WorkBuddy.exe:D:\\Software\\WorkBuddy\\versions\\5.13.2:WorkBuddy:machine:1796234242000:aac,csv,doc,docm,docx,dot,dotm,dotx,html,jpeg,jpg,m4a,md,mht,mhtml,mp3,pdf,png,pot,potm,potx,ppt,pptm,pptx,svg,txt,wav,webp,wps,wpt,xls,xlsm,xlsx,xlt,xltm,xltx,xmind",
   "autoLaunchDefaultApplied": true,
   "officeMarkdownDefaultClaimAttempted": true,
   "pluginConfigs": {}
