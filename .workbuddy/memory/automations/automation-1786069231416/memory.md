@@ -1,5 +1,10 @@
 # 自动化执行记录 — WorkBuddy 配置同步推送（GitHub）
 
+## 2026-12-25 16:31 执行（双通道，办公电脑下班前同步）
+- Git 通道：⚠️ 本地提交成功、远程推送失败。commit `40b8ad8`（sync: 2026-12-25 16:31:01 - Lx-3600），6 文件变更（+738/-1）；push 报 `curl 28 Failed to connect to github.com:443 after 21097 ms` + `fatal: the remote end hung up unexpectedly`；`main...origin/main [ahead 1]`，积压 1 个 commit 待网络恢复补推（同 12-06 历史同款 GitHub 入口网络失败模式，非权限问题）
+- 网盘通道：✅ 成功，未触发冲突保护，无需 cloud-pull。OneDrive 镜像 295 目录（2 新建/293 已存）、1012 文件（570 复制/442 跳过，13.87 MB，较今早 +2 目录/+3 文件/+0.08MB）；夸克镜像同量。.last-push 分别为 `2026-12-25 16:32:24` / `16:32:25`
+- 备注：按指令 Git 失败仅记录警告、未中断；网盘主力通道已保全全部数据。源目录 `.last-push` 仍为 `2026-10-25 15:30:40`（脚本只更新目标镜像目录标记）；push 后 artifact-index 与 workbuddy.db 有运行中新变更，留待下次同步
+
 ## 2026-12-25 07:54 执行（双通道，早间时点触发）
 - Git 通道：✅ 成功。commit `046901f`（sync: 2026-12-25 07:54:01 - Lx-3600），6 文件变更（+732/-1，含新 artifact-index、2 file-history）；推送 `ea9098a..046901f main -> main`，GitHub 连续通畅
 - 网盘通道：✅ 成功，未触发冲突保护，无需 cloud-pull。OneDrive 镜像 293 目录（2 新建/291 已存）、1009 文件（567 复制/442 跳过，13.79 MB，较 12-23 +2 目录/+3 文件/+0.09MB）；夸克镜像同量。.last-push 分别为 `2026-12-25 07:54:53` / `07:54:55`
